@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 120 20% 97%;
+    --foreground: 200 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 15% 15%;
+
+    --primary: 145 75% 23%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 120 40% 95%;
+    --secondary-foreground: 145 75% 23%;
+
+    --muted: 120 30% 92%;
+    --muted-foreground: 200 10% 45%;
+
+    --accent: 140 50% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 120 20% 88%;
+    --input: 120 20% 88%;
+    --ring: 145 75% 23%;
+
+    --radius: 0.625rem;
+    
+    --hero-gradient-start: 120 60% 95%;
+    --hero-gradient-end: 80 55% 96%;
+    --section-alt: 180 60% 96%;
+    --green-light: 140 50% 60%;
+    --green-dark: 145 75% 23%;
+    
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+  
+  .dark {
+    --background: 145 30% 8%;
+    --foreground: 120 20% 95%;
+
+    --card: 145 25% 12%;
+    --card-foreground: 120 20% 95%;
+
+    --popover: 145 25% 12%;
+    --popover-foreground: 120 20% 95%;
+
+    --primary: 140 50% 60%;
+    --primary-foreground: 145 75% 23%;
+
+    --secondary: 145 20% 18%;
+    --secondary-foreground: 120 20% 95%;
+
+    --muted: 145 20% 18%;
+    --muted-foreground: 120 15% 65%;
+
+    --accent: 140 50% 45%;
+    --accent-foreground: 120 20% 95%;
+
+    --destructive: 0 62.8% 45%;
+    --destructive-foreground: 120 20% 95%;
+
+    --border: 145 20% 20%;
+    --input: 145 20% 20%;
+    --ring: 140 50% 60%;
+    
+    --hero-gradient-start: 145 30% 12%;
+    --hero-gradient-end: 145 25% 15%;
+    --section-alt: 145 25% 10%;
+    --green-light: 140 50% 50%;
+    --green-dark: 140 50% 60%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    /* Microgreens background image */
+    background-image: url('./assets/microgreens-hero.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    /* Add a semi-transparent overlay to make content more readable */
+    position: relative;
+  }
+  
+  /* Add overlay to make content more readable */
+  body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Place overlay behind page content, lower opacity so content is brighter,
+       and allow pointer events to pass through to underlying elements. */
+    background-color: hsl(var(--background) / 0.50); /* less dimming */
+    z-index: -1; /* send overlay behind content */
+    pointer-events: none; /* allow clicks through overlay */
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+  }
+}
+
+@layer components {
+  .hero-gradient {
+    background: linear-gradient(135deg, hsl(var(--hero-gradient-start)), hsl(var(--hero-gradient-end)));
+  }
+
+  .section-alt-bg {
+    background-color: hsl(var(--section-alt));
+  }
+}

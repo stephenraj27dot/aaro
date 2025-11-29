@@ -1,0 +1,158 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Menu, ShoppingCart, User } from "lucide-react";
+import { useCart } from "@/context/CartContext";
+import { useAuth } from "@/context/AuthContext";
+import { NavLink } from "./NavLink";
+import AuthModal from "./AuthModal";
+import ThemeToggle from "./ThemeToggle";
+
+const Navbar = () => {
+  const navigate = useNavigate();
+  const { cartItems } = useCart();
+  const { user } = useAuth();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [logoSrc, setLogoSrc] = useState("/microgreens-logo.png");
+
+  const cartItemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+
+  const navLinks = [
+    { name: "Home", href: "/" },
+    { name: "Products", href: "/#varieties" },
+    { name: "Benefits", href: "/#benefits" },
+    { name: "How to Use", href: "/#how-to-use" },
+    { name: "Contact", href: "/#contact" },
+  ];
+
+  return (
+    <>
+      <header className="sticky top-0 z-40 w-full border-b bg-background">
+        <div className="container flex h-16 items-center justify-between px-4">
+          <div className="flex items-center gap-6">
+            <Link to="/" className="flex items-center gap-3 font-bold text-xl">
+              <img
+                src={logoSrc}
+                alt="Microgreens Logo"
+                className="w-10 h-10 object-contain"
+                onError={() => {
+                  // Try common variants before falling back
+                  if (logoSrc === "/microgreens-logo.png") {
+                    setLogoSrc("/microgreens-logo.jpg");
+                  } else if (logoSrc === "/microgreens-logo.jpg") {
+                    setLogoSrc("/microgreens-logo.svg");
+                  } else if (logoSrc !== "/placeholder.svg") {
+                    setLogoSrc("/placeholder.svg");
+                  }
+                }}
+              />
+              AARO MICROGREENS
+            </Link>
+            
+            <nav className="hidden md:flex items-center gap-6">
+              {navLinks.map((link) => (
+                <NavLink key={link.name} to={link.href}>
+                  {link.name}
+                </NavLink>
+              ))}
+            </nav>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <ThemeToggle />
+            
+            {user ? (
+              <div className="flex items-center gap-4">
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  onClick={() => navigate("/dashboard")}
+                  className="flex items-center gap-2"
+                >
+                  <User className="w-4 h-4" />
+                  <span className="hidden sm:inline">{user.name.split(' ')[0]}</span>
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="icon"
+                  onClick={() => navigate("/checkout")}
+                  className="relative"
+                >
+                  <ShoppingCart className="w-5 h-5" />
+                  {cartItemCount > 0 && (
+                    <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                      {cartItemCount}
+                    </span>
+                  )}
+                </Button>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2">
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  onClick={() => {
+                    setIsAuthModalOpen(true);
+                  }}
+                >
+                  Login
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="icon"
+                  onClick={() => navigate("/checkout")}
+                  className="relative"
+                >
+                  <ShoppingCart className="w-5 h-5" />
+                  {cartItemCount > 0 && (
+                    <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                      {cartItemCount}
+                    </span>
+                  )}
+                </Button>
+              </div>
+            )}
+
+            <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="md:hidden">
+                  <Menu className="w-5 h-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right">
+                <nav className="flex flex-col gap-4 mt-8">
+                  {navLinks.map((link) => (
+                    <NavLink 
+                      key={link.name} 
+                      to={link.href} 
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {link.name}
+                    </NavLink>
+                  ))}
+                  {user && (
+                    <NavLink 
+                      to="/dashboard" 
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      My Account
+                    </NavLink>
+                  )}
+                </nav>
+              </SheetContent>
+            </Sheet>
+          </div>
+        </div>
+      </header>
+
+      <AuthModal 
+        isOpen={isAuthModalOpen} 
+        onClose={() => setIsAuthModalOpen(false)} 
+      />
+    </>
+  );
+};
+
+export default Navbar;
