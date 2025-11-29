@@ -7,6 +7,7 @@ import { CartProvider } from "@/context/CartContext";
 import { DatabaseProvider } from "@/context/DatabaseContext";
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "next-themes";
+import Navbar from "@/components/Navbar";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import ProductDetail from "@/components/ProductDetail";
@@ -27,6 +28,7 @@ const App = () => (
               <Toaster />
               <Sonner />
               <BrowserRouter>
+                <Navbar />
                 <Routes>
                   <Route path="/" element={<Index />} />
                   <Route path="/product/:id" element={<ProductDetail />} />

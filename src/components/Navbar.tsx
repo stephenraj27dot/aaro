@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, ShoppingCart, User } from "lucide-react";
+import { Menu, ShoppingCart, User, Sprout } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import { NavLink } from "./NavLink";
@@ -15,7 +15,8 @@ const Navbar = () => {
   const { user } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [logoSrc, setLogoSrc] = useState("/microgreens-logo.png");
+  const [logoSrc, setLogoSrc] = useState("/logo.jpeg");
+  const [showIconFallback, setShowIconFallback] = useState(false);
 
   const cartItemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
 
@@ -33,21 +34,27 @@ const Navbar = () => {
         <div className="container flex h-16 items-center justify-between px-4">
           <div className="flex items-center gap-6">
             <Link to="/" className="flex items-center gap-3 font-bold text-xl">
-              <img
-                src={logoSrc}
-                alt="Microgreens Logo"
-                className="w-10 h-10 object-contain"
-                onError={() => {
-                  // Try common variants before falling back
-                  if (logoSrc === "/microgreens-logo.png") {
-                    setLogoSrc("/microgreens-logo.jpg");
-                  } else if (logoSrc === "/microgreens-logo.jpg") {
-                    setLogoSrc("/microgreens-logo.svg");
-                  } else if (logoSrc !== "/placeholder.svg") {
-                    setLogoSrc("/placeholder.svg");
-                  }
-                }}
-              />
+              {!showIconFallback ? (
+                <img
+                  src={logoSrc}
+                  alt="Microgreens Logo"
+                  className="w-10 h-10 object-contain"
+                  onError={() => {
+                    // Try common variants before falling back to an icon
+                    if (logoSrc === "/logo.jpeg") {
+                      setLogoSrc("/logo.png");
+                    } else if (logoSrc === "/logo.png") {
+                      setLogoSrc("/logo.svg");
+                    } else if (logoSrc === "/logo.svg") {
+                      setLogoSrc("/placeholder.svg");
+                    } else {
+                      setShowIconFallback(true);
+                    }
+                  }}
+                />
+              ) : (
+                <Sprout className="w-10 h-10 text-green-600" aria-hidden="true" />
+              )}
               AARO MICROGREENS
             </Link>
             

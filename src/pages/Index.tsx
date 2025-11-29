@@ -1,4 +1,3 @@
-import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import WhyMicrogreens from "@/components/WhyMicrogreens";
 import HealthBenefits from "@/components/HealthBenefits";
@@ -16,7 +15,6 @@ import FeaturedProducts from "@/components/FeaturedProducts";
 const Index = () => {
   return (
     <div className="min-h-screen">
-      <Navbar />
       <main>
         <Hero />
         <WhyMicrogreens />
