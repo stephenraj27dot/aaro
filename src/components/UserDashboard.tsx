@@ -8,9 +8,20 @@ import LoyaltyRewards from "./LoyaltyRewards";
 import OrderTracking from "./OrderTracking";
 
 const UserDashboard = () => {
-  const { user, logout } = useAuth();
+  const { user, logout, updateProfile } = useAuth();
   const { orders } = useDatabase();
   const [activeTab, setActiveTab] = useState("orders");
+
+  const handleProfilePicUpdate = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = reader.result as string;
+      updateProfile({ profilePic: result });
+    };
+    reader.readAsDataURL(file);
+  };
 
   // Filter orders for current user
   const userOrders = user 
@@ -53,8 +64,12 @@ const UserDashboard = () => {
         <div className="lg:col-span-1">
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <User className="w-5 h-5" />
+              <CardTitle className="flex items-center gap-3">
+                {user.profilePic ? (
+                  <img src={user.profilePic} alt={user.name} className="w-8 h-8 rounded-full object-cover" />
+                ) : (
+                  <User className="w-6 h-6" />
+                )}
                 {user.name}
               </CardTitle>
             </CardHeader>
@@ -252,6 +267,23 @@ const UserDashboard = () => {
               <CardContent>
                 <div className="space-y-4">
                   <div>
+                    <label className="block text-sm font-medium mb-1">Profile Photo</label>
+                    <div className="flex items-center gap-4">
+                      {user.profilePic ? (
+                        <img src={user.profilePic} alt={user.name} className="w-12 h-12 rounded-full object-cover" />
+                      ) : (
+                        <User className="w-10 h-10" />
+                      )}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleProfilePicUpdate}
+                        className="text-sm"
+                      />
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-1">Choose an image to update your profile photo.</p>
+                  </div>
+                  <div>
                     <label className="block text-sm font-medium mb-1">Full Name</label>
                     <p className="p-2 bg-muted rounded">{user.name}</p>
                   </div>
@@ -263,7 +295,7 @@ const UserDashboard = () => {
                     <label className="block text-sm font-medium mb-1">Phone Number</label>
                     <p className="p-2 bg-muted rounded">{user.phone}</p>
                   </div>
-                  <Button>Update Profile</Button>
+                  <Button variant="outline" onClick={() => updateProfile({ profilePic: "" })}>Remove Profile Photo</Button>
                 </div>
               </CardContent>
             </Card>

@@ -24,6 +24,12 @@ const ProductDetail = () => {
     if (family === "yellow") {
       return "bg-yellow-100 dark:bg-yellow-900/30";
     }
+    if (family === "amber") {
+      return "bg-amber-100 dark:bg-amber-900/30";
+    }
+    if (family === "green") {
+      return "bg-green-100 dark:bg-green-800/30";
+    }
     return `bg-${family}-50 dark:bg-${family}-900/25`;
   };
 
@@ -73,12 +79,12 @@ const ProductDetail = () => {
         <div className="flex flex-col items-center">
           <Card className="w-full max-w-md mx-auto">
             <CardContent className="p-8 flex flex-col items-center">
-              <div className={`w-48 h-48 ${product.color} rounded-full flex items-center justify-center text-8xl mb-6 ring-1 ring-border`}>
+              <div className={`w-48 h-48 ${product.color} rounded-full flex items-center justify-center text-8xl mb-6 ring-1 ring-border text-white`}>
                 {product.image}
               </div>
               <div className="grid grid-cols-4 gap-2 mt-4 w-full">
                 {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className={`w-16 h-16 ${product.color} rounded-lg flex items-center justify-center text-2xl`}>
+                  <div key={i} className={`w-16 h-16 ${product.color} rounded-lg flex items-center justify-center text-2xl text-white`}>
                     {product.image}
                   </div>
                 ))}
@@ -93,13 +99,13 @@ const ProductDetail = () => {
             <h1 className="text-3xl font-bold text-foreground">{product.name}</h1>
             <InventoryIndicator productId={product.id} />
           </div>
-          <p className="text-muted-foreground mb-6">{product.description}</p>
+          <p className="text-foreground/90 mb-6">{product.description}</p>
 
           <div className={`rounded-lg p-4 mb-6 ${getBenefitBgClasses(product.color || 'bg-green-400')}`}>
-            <h3 className="font-semibold mb-2">
-              {product.id === 'sunflower' ? 'சுகாதார நன்மைகள்' : 'Health Benefits'}
+            <h3 className="font-semibold mb-2 text-foreground">
+              {['sunflower','wheat'].includes(product.id) ? 'சுகாதார நன்மைகள்' : 'Health Benefits'}
             </h3>
-            <ul className="space-y-1">
+            <ul className="space-y-1 text-foreground">
               {product.advantages.map((advantage, idx) => (
                 <li key={idx} className="text-sm flex items-start gap-2">
                   <span>•</span>

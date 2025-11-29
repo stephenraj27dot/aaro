@@ -38,7 +38,7 @@ const Navbar = () => {
                 <img
                   src={logoSrc}
                   alt="Microgreens Logo"
-                  className="w-10 h-10 object-contain"
+                  className="w-10 h-10 object-contain logo-sway"
                   onError={() => {
                     // Try common variants before falling back to an icon
                     if (logoSrc === "/logo.jpeg") {
@@ -53,7 +53,7 @@ const Navbar = () => {
                   }}
                 />
               ) : (
-                <Sprout className="w-10 h-10 text-green-600" aria-hidden="true" />
+                <Sprout className="w-10 h-10 text-green-600 logo-sway" aria-hidden="true" />
               )}
               AARO MICROGREENS
             </Link>
@@ -78,7 +78,11 @@ const Navbar = () => {
                   onClick={() => navigate("/dashboard")}
                   className="flex items-center gap-2"
                 >
-                  <User className="w-4 h-4" />
+                  {user.profilePic ? (
+                    <img src={user.profilePic} alt={user.name} className="w-6 h-6 rounded-full object-cover" />
+                  ) : (
+                    <User className="w-4 h-4" />
+                  )}
                   <span className="hidden sm:inline">{user.name.split(' ')[0]}</span>
                 </Button>
                 <Button 

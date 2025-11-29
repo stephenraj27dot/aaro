@@ -69,60 +69,6 @@ const DatabaseContext = createContext<DatabaseContextType | undefined>(undefined
 // Mock data for products with inventory and seasonal data
 const mockProducts: Product[] = [
   {
-    id: "alfalfa",
-    name: "Alfalfa Microgreens",
-    description: "Mild & nutty flavor, great for salads and sandwiches.",
-    price: 120,
-    color: "bg-green-400",
-    advantages: [
-      "Rich in vitamins K, C, and B-complex / விட்டமின் K, C மற்றும் B-காம்ப்லெக்ஸ் சிறந்த மூலம்",
-      "Supports digestive health / செரிமான சுகாதாரத்தை ஆதரிக்கிறது",
-      "High in protein and enzymes / புரதம் மற்றும் என்சைம்களில் சிறந்தது",
-      "Promotes healthy cholesterol levels / ஆரோக்கியமான கொலஸ்ட்ரால் மட்டத்தை ஊக்குவிக்கிறது"
-    ],
-    image: "🌱",
-    deliveryInfo: {
-      estimatedDelivery: "1-2 days",
-      deliveryCharge: "Free delivery",
-      returnPolicy: "7 days return policy"
-    },
-    inventory: 50,
-    seasonalAvailability: {
-      spring: true,
-      summer: true,
-      autumn: true,
-      winter: true
-    },
-    isFeatured: true
-  },
-  {
-    id: "turnip",
-    name: "Turnip Microgreens",
-    description: "Slightly spicy with a hint of sweetness, adds a punch to dishes.",
-    price: 130,
-    color: "bg-purple-400",
-    advantages: [
-      "Excellent source of vitamin C and potassium / விட்டமின் C மற்றும் பொட்டாசியம் சிறந்த மூலம்",
-      "Natural detoxifier for liver / கல்லீரலுக்கான இயற்கை நச்சுநீக்கி",
-      "Anti-inflammatory properties / எதிர் வழக்கு பண்புகள்",
-      "Supports immune system function / இம்மியூன் குணக செயல்பாட்டை ஆதரிக்கிறது"
-    ],
-    image: "🌱",
-    deliveryInfo: {
-      estimatedDelivery: "1-2 days",
-      deliveryCharge: "Free delivery",
-      returnPolicy: "7 days return policy"
-    },
-    inventory: 30,
-    seasonalAvailability: {
-      spring: true,
-      summer: false,
-      autumn: true,
-      winter: true
-    },
-    isFeatured: false
-  },
-  {
     id: "radish",
     name: "Radish Microgreens",
     description: "Crisp & peppery taste. Varieties: White Radish, Purple Radish, China Rose Radish.",
@@ -229,6 +175,34 @@ const mockProducts: Product[] = [
       winter: true
     },
     isFeatured: false
+  }
+  ,
+  {
+    id: "wheat",
+    name: "Wheat Microgreens",
+    description: "Mild, fresh grass-like taste; rich in chlorophyll and enzymes.",
+    price: 140,
+    color: "bg-amber-300",
+    advantages: [
+      "Detox / நச்சுநீக்கம்",
+      "Immunity boost / நோய் எதிர்ப்பு சக்தி உயர்வு",
+      "Better digestion / மேம்பட்ட செரிமானம்",
+      "More energy / அதிக ஆற்றல்"
+    ],
+    image: "🌾",
+    deliveryInfo: {
+      estimatedDelivery: "1-2 days",
+      deliveryCharge: "Free delivery",
+      returnPolicy: "7 days return policy"
+    },
+    inventory: 40,
+    seasonalAvailability: {
+      spring: true,
+      summer: true,
+      autumn: true,
+      winter: false
+    },
+    isFeatured: true
   }
 ];
 

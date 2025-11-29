@@ -5,6 +5,7 @@ interface User {
   name: string;
   email: string;
   phone: string;
+  profilePic?: string;
   addresses: Address[];
 }
 
@@ -19,11 +20,12 @@ interface Address {
 interface AuthContextType {
   user: User | null;
   login: (email: string, password: string) => Promise<boolean>;
-  register: (name: string, email: string, phone: string, password: string) => Promise<boolean>;
+  register: (name: string, email: string, phone: string, password: string, profilePic?: string) => Promise<boolean>;
   logout: () => void;
   addAddress: (address: Omit<Address, 'id'>) => void;
   updateAddress: (id: string, address: Partial<Address>) => void;
   removeAddress: (id: string) => void;
+  updateProfile: (profile: Partial<User>) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -34,47 +36,69 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return savedUser ? JSON.parse(savedUser) : null;
   });
 
+  // Helpers for user storage and password hashing
+  const loadUsers = (): Array<User & { passwordHash: string }> => {
+    const raw = localStorage.getItem('microgreens-users');
+    return raw ? JSON.parse(raw) : [];
+  };
+
+  const saveUsers = (users: Array<User & { passwordHash: string }>) => {
+    localStorage.setItem('microgreens-users', JSON.stringify(users));
+  };
+
+  const hashPassword = async (password: string): Promise<string> => {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(password);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+  };
+
   const login = async (email: string, password: string): Promise<boolean> => {
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    // Mock user data
-    const mockUser: User = {
-      id: "user-123",
-      name: "John Doe",
-      email: email,
-      phone: "9876543210",
-      addresses: [
-        {
-          id: "addr-1",
-          street: "123 Main St",
-          city: "Chennai",
-          pincode: "600001",
-          isDefault: true
-        }
-      ]
-    };
-    
-    setUser(mockUser);
-    localStorage.setItem('microgreens-user', JSON.stringify(mockUser));
+    // Simulate small network delay
+    await new Promise(resolve => setTimeout(resolve, 500));
+
+    const users = loadUsers();
+    const inputHash = await hashPassword(password);
+    const found = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.passwordHash === inputHash);
+
+    if (!found) {
+      return false;
+    }
+
+    const { passwordHash, ...safeUser } = found;
+    setUser(safeUser);
+    localStorage.setItem('microgreens-user', JSON.stringify(safeUser));
     return true;
   };
 
-  const register = async (name: string, email: string, phone: string, password: string): Promise<boolean> => {
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    // Mock user data
-    const mockUser: User = {
+  const register = async (name: string, email: string, phone: string, password: string, profilePic?: string): Promise<boolean> => {
+    // Simulate small network delay
+    await new Promise(resolve => setTimeout(resolve, 500));
+
+    const users = loadUsers();
+    const exists = users.some(u => u.email.toLowerCase() === email.toLowerCase());
+    if (exists) {
+      return false; // email already registered
+    }
+
+    const passwordHash = await hashPassword(password);
+    const newUser: User & { passwordHash: string } = {
       id: "user-" + Date.now(),
       name,
       email,
       phone,
-      addresses: []
+      profilePic,
+      addresses: [],
+      passwordHash
     };
-    
-    setUser(mockUser);
-    localStorage.setItem('microgreens-user', JSON.stringify(mockUser));
+
+    const updated = [...users, newUser];
+    saveUsers(updated);
+
+    const { passwordHash: _, ...safeUser } = newUser;
+    setUser(safeUser);
+    localStorage.setItem('microgreens-user', JSON.stringify(safeUser));
     return true;
   };
 
@@ -130,6 +154,22 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     localStorage.setItem('microgreens-user', JSON.stringify(updatedUser));
   };
 
+  const updateProfile = (profile: Partial<User>) => {
+    if (!user) return;
+    const updatedUser = { ...user, ...profile };
+    setUser(updatedUser);
+    localStorage.setItem('microgreens-user', JSON.stringify(updatedUser));
+
+    // also reflect in users list if email matches
+    const users = loadUsers();
+    const idx = users.findIndex(u => u.email.toLowerCase() === user.email.toLowerCase());
+    if (idx >= 0) {
+      const merged = { ...users[idx], ...profile } as User & { passwordHash: string };
+      users[idx] = merged;
+      saveUsers(users);
+    }
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -139,7 +179,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         logout,
         addAddress,
         updateAddress,
-        removeAddress
+        removeAddress,
+        updateProfile
       }}
     >
       {children}

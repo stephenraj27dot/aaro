@@ -25,9 +25,21 @@ const AuthModal = ({ isOpen, onClose, initialView = "login" }: AuthModalProps) =
     name: "",
     email: "",
     phone: "",
+    profilePic: "",
     password: "",
     confirmPassword: ""
   });
+
+  const handleProfilePicFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = reader.result as string;
+      setRegisterData((prev) => ({ ...prev, profilePic: result }));
+    };
+    reader.readAsDataURL(file);
+  };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -63,14 +75,15 @@ const AuthModal = ({ isOpen, onClose, initialView = "login" }: AuthModalProps) =
         registerData.name,
         registerData.email,
         registerData.phone,
-        registerData.password
+        registerData.password,
+        registerData.profilePic || undefined
       );
       
       if (success) {
         toast.success("Account created successfully!");
         setView("login");
       } else {
-        toast.error("Registration failed");
+        toast.error("Registration failed (email may already exist)");
       }
     } catch (error) {
       toast.error("Registration failed");
@@ -175,6 +188,30 @@ const AuthModal = ({ isOpen, onClose, initialView = "login" }: AuthModalProps) =
                   required
                   className="bg-background text-foreground border-input"
                 />
+              </div>
+
+              <div>
+                <Label htmlFor="profile-pic" className="text-foreground">Profile Picture URL (optional)</Label>
+                <Input
+                  id="profile-pic"
+                  type="url"
+                  value={registerData.profilePic}
+                  onChange={(e) => setRegisterData({...registerData, profilePic: e.target.value})}
+                  placeholder="https://example.com/me.jpg"
+                  className="bg-background text-foreground border-input"
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="profile-pic-file" className="text-foreground">Or Upload Image</Label>
+                <Input
+                  id="profile-pic-file"
+                  type="file"
+                  accept="image/*"
+                  onChange={handleProfilePicFile}
+                  className="bg-background text-foreground border-input"
+                />
+                <p className="text-xs text-muted-foreground mt-1">If you upload, that overrides the URL.</p>
               </div>
               
               <div>

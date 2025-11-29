@@ -157,3 +157,29 @@ All colors MUST be HSL.
     background-color: hsl(var(--section-alt));
   }
 }
+
+/* Logo sway animation */
+@keyframes logo-sway {
+  0% {
+    transform: rotate(-2deg) translateY(0);
+  }
+  50% {
+    transform: rotate(0deg) translateY(1px);
+  }
+  100% {
+    transform: rotate(2deg) translateY(0);
+  }
+}
+
+.logo-sway {
+  animation: logo-sway 4s ease-in-out infinite alternate;
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .logo-sway {
+    animation: none !important;
+  }
+}

@@ -1,3 +1,4 @@
+import FSSAIAnnouncement from "@/components/FSSAIAnnouncement";
 import Hero from "@/components/Hero";
 import WhyMicrogreens from "@/components/WhyMicrogreens";
 import HealthBenefits from "@/components/HealthBenefits";
@@ -16,6 +17,7 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <main>
+        <FSSAIAnnouncement />
         <Hero />
         <WhyMicrogreens />
         <HealthBenefits />

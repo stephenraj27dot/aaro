@@ -18,6 +18,9 @@ const RelatedProducts = ({ currentProductId }: RelatedProductsProps) => {
     if (family === "yellow") {
       return "bg-yellow-100 dark:bg-yellow-900/30";
     }
+    if (family === "green") {
+      return "bg-green-100 dark:bg-green-800/30";
+    }
     return `bg-${family}-50 dark:bg-${family}-900/25`;
   };
   
@@ -46,7 +49,7 @@ const RelatedProducts = ({ currentProductId }: RelatedProductsProps) => {
               <h4 className="text-lg font-semibold mb-2 text-card-foreground hover:text-primary transition-colors">
                 {product.name}
               </h4>
-              <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
+              <p className="text-foreground/90 text-sm mb-4 line-clamp-2">
                 {product.description}
               </p>
               
@@ -55,7 +58,7 @@ const RelatedProducts = ({ currentProductId }: RelatedProductsProps) => {
                   <Leaf className="w-3 h-3" />
                   <span>Key Benefit</span>
                 </h5>
-                <p className="text-xs">
+                <p className="text-xs text-foreground/90">
                   {product.advantages[0]}
                 </p>
               </div>

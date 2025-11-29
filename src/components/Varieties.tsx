@@ -22,6 +22,14 @@ const Varieties = () => {
     if (family === "yellow") {
       return "bg-yellow-100 dark:bg-yellow-900/30";
     }
+    // Special-case amber (wheat) for better dark-mode readability
+    if (family === "amber") {
+      return "bg-amber-100 dark:bg-amber-900/30";
+    }
+    // Special-case green (Pea Shoots) to lighten dark-mode background for better contrast
+    if (family === "green") {
+      return "bg-green-100 dark:bg-green-800/30";
+    }
     // Light mode: soft tint; Dark mode: deep tint with transparency for contrast
     return `bg-${family}-50 dark:bg-${family}-900/25`;
   };
@@ -32,6 +40,9 @@ const Varieties = () => {
     const family = match ? match[1] : "green";
     if (family === "yellow") {
       return "bg-yellow-50 dark:bg-yellow-900/20";
+    }
+    if (family === "amber") {
+      return "bg-amber-50 dark:bg-amber-900/20";
     }
     return `bg-${family}-50/60 dark:bg-${family}-900/15`;
   };
@@ -78,22 +89,22 @@ const Varieties = () => {
               >
                 <CardContent className="pt-6 text-center flex-grow">
                   <div className="flex justify-between items-start mb-4">
-                    <div className={`w-16 h-16 ${product.color} rounded-full mx-auto flex items-center justify-center text-white text-3xl ring-1 ring-border`}>
-                      {product.id === "sunflower" ? "🌻" : "🌱"}
+                  <div className={`w-16 h-16 ${product.color} rounded-full mx-auto flex items-center justify-center text-white text-3xl ring-1 ring-border`}>
+                      {product.id === "sunflower" ? "🌻" : product.id === "wheat" ? "🌾" : "🌱"}
                     </div>
                     <InventoryIndicator productId={product.id} />
                   </div>
                   <h3 className="text-xl font-semibold mb-2 text-card-foreground hover:text-primary transition-colors">{product.name}</h3>
-                  <p className="text-muted-foreground mb-4">{product.description}</p>
+                  <p className="text-foreground/90 mb-4">{product.description}</p>
                   
                   <div className={`rounded-lg p-4 mb-4 text-left ${getBenefitBgClasses(product.color)}`}>
-                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2 text-foreground">
                       <Leaf className="w-4 h-4" />
                       <span>
-                        {product.id === 'sunflower' ? 'சுகாதார நன்மைகள்' : 'Health Benefits'}
+                        {['sunflower','wheat'].includes(product.id) ? 'சுகாதார நன்மைகள்' : 'Health Benefits'}
                       </span>
                     </h4>
-                    <ul className="space-y-1">
+                    <ul className="space-y-1 text-foreground">
                       {product.advantages.map((advantage, idx) => (
                         <li key={idx} className="text-sm flex items-start gap-2">
                           <span>•</span>

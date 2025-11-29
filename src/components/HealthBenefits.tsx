@@ -28,7 +28,7 @@ const HealthBenefits = () => {
   ];
 
   return (
-    <section id="why" className="py-16 md:py-24 bg-muted dark:bg-muted/50">
+    <section id="why" className="py-16 md:py-24 bg-amber-50 dark:bg-amber-900/20">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <motion.div
@@ -94,14 +94,6 @@ const HealthBenefits = () => {
                 Each microgreen variety offers unique phytonutrients and colors:
               </p>
               <div className="grid grid-cols-2 gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 bg-green-400 rounded-full"></span>
-                  <span className="text-sm">Alfalfa (Green) - Rich in chlorophyll</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 bg-purple-400 rounded-full"></span>
-                  <span className="text-sm">Turnip (Purple) - High in anthocyanins</span>
-                </div>
                 <div className="flex items-center gap-2">
                   <span className="w-3 h-3 bg-red-400 rounded-full"></span>
                   <span className="text-sm">Radish (Red) - Contains sulforaphane</span>
